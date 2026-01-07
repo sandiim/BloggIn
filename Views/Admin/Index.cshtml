@@ -1,0 +1,176 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container my-5">
+    <h1 class="fw-bold mb-4">
+        <i class="bi bi-shield-check text-primary"></i> Admin Dashboard
+    </h1>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-uppercase mb-0">Total Posts</h6>
+                            <h2 class="mb-0">@Model.TotalPosts</h2>
+                        </div>
+                        <div>
+                            <i class="bi bi-journal-text" style="font-size: 3rem; opacity: 0.5;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-uppercase mb-0">Total Comments</h6>
+                            <h2 class="mb-0">@Model.TotalComments</h2>
+                        </div>
+                        <div>
+                            <i class="bi bi-chat-dots" style="font-size: 3rem; opacity: 0.5;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-uppercase mb-0">Total Users</h6>
+                            <h2 class="mb-0">@Model.TotalUsers</h2>
+                        </div>
+                        <div>
+                            <i class="bi bi-people" style="font-size: 3rem; opacity: 0.5;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-uppercase mb-0">Admins</h6>
+                            <h2 class="mb-0">@Model.TotalAdmins</h2>
+                        </div>
+                        <div>
+                            <i class="bi bi-shield-check" style="font-size: 3rem; opacity: 0.5;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold mb-3">Quick Actions</h5>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <a asp-action="ManagePosts" class="btn btn-primary">
+                            <i class="bi bi-journal-text"></i> Manage Posts
+                        </a>
+                        <a asp-action="ManageUsers" class="btn btn-info">
+                            <i class="bi bi-people"></i> Manage Users
+                        </a>
+                        <a asp-controller="Posts" asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-eye"></i> View Site
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent Posts</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.RecentPosts.Any())
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var post in Model.RecentPosts)
+                            {
+                                <div class="list-group-item px-0">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">
+                                                <a asp-controller="Posts" asp-action="Details" asp-route-id="@post.Id" 
+                                                   class="text-decoration-none">
+                                                    @post.Title
+                                                </a>
+                                            </h6>
+                                            <small class="text-muted">
+                                                by @post.Author?.DisplayName - @post.CreatedAt.ToString("MMM dd, yyyy")
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">No recent posts</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-chat-dots"></i> Recent Comments</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.RecentComments.Any())
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var comment in Model.RecentComments)
+                            {
+                                <div class="list-group-item px-0">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">
+                                                <a asp-controller="Posts" asp-action="Details" asp-route-id="@comment.PostId" 
+                                                   class="text-decoration-none">
+                                                    @comment.Post?.Title
+                                                </a>
+                                            </h6>
+                                            <p class="mb-1 small">
+                                                @(comment.Content.Length > 80 ? comment.Content.Substring(0, 80) + "..." : comment.Content)
+                                            </p>
+                                            <small class="text-muted">
+                                                by @comment.Author?.DisplayName - @comment.CreatedAt.ToString("MMM dd, yyyy")
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">No recent comments</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,79 @@
+@model IEnumerable<Post>
+@{
+    ViewData["Title"] = "Manage Posts";
+}
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">
+            <i class="bi bi-journal-text text-primary"></i> Manage All Posts
+        </h1>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="card shadow">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Created</th>
+                                <th>Comments</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var post in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <a asp-controller="Posts" asp-action="Details" asp-route-id="@post.Id" 
+                                           class="text-decoration-none fw-bold">
+                                            @post.Title
+                                        </a>
+                                    </td>
+                                    <td>@post.Author?.DisplayName</td>
+                                    <td>@post.CreatedAt.ToString("MMM dd, yyyy")</td>
+                                    <td>
+                                        <span class="badge bg-primary">@post.Comments.Count</span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a asp-controller="Posts" asp-action="Details" asp-route-id="@post.Id" 
+                                               class="btn btn-outline-primary" title="View">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <a asp-controller="Posts" asp-action="Edit" asp-route-id="@post.Id" 
+                                               class="btn btn-outline-secondary" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <form asp-action="DeletePost" method="post" class="d-inline"
+                                                  onsubmit="return confirm('Are you sure you want to delete this post and all its comments?');">
+                                                <input type="hidden" name="id" value="@post.Id" />
+                                                <button type="submit" class="btn btn-outline-danger btn-sm" title="Delete">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> No posts found.
+        </div>
+    }
+</div>

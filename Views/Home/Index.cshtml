@@ -1,0 +1,122 @@
+﻿@model IEnumerable<Post>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Section -->
+<div class="bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-3">Welcome to SimpleBlog</h1>
+                <p class="lead mb-4">
+                    Share your thoughts, ideas, and stories with the world. 
+                    A modern blogging platform built with ASP.NET Core MVC.
+                </p>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Posts" asp-action="Create" class="btn btn-light btn-lg">
+                        <i class="bi bi-plus-circle"></i> Create Your First Post
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-light btn-lg me-2">
+                        <i class="bi bi-person-plus"></i> Get Started
+                    </a>
+                    <a asp-controller="Posts" asp-action="Index" class="btn btn-outline-light btn-lg">
+                        Browse Posts
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Posts Section -->
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Recent Posts</h2>
+        <a asp-controller="Posts" asp-action="Index" class="btn btn-outline-primary">
+            View All Posts <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var post in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <a asp-controller="Posts" asp-action="Details" asp-route-id="@post.Id" 
+                                   class="text-decoration-none text-dark">
+                                    @post.Title
+                                </a>
+                            </h5>
+                            <p class="card-text text-muted">
+                                @(post.Content.Length > 150 ? post.Content.Substring(0, 150) + "..." : post.Content)
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <small class="text-muted">
+                                <i class="bi bi-person"></i> @post.Author?.DisplayName
+                                <span class="mx-2">|</span>
+                                <i class="bi bi-calendar"></i> @post.CreatedAt.ToString("MMM dd, yyyy")
+                                <span class="mx-2">|</span>
+                                <i class="bi bi-chat"></i> @post.Comments.Count comments
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> No posts yet. Be the first to create one!
+        </div>
+    }
+</div>
+
+<!-- Features Section -->
+<div class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-5">Why SimpleBlog?</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="feature-icon bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                         style="width: 80px; height: 80px; font-size: 2rem;">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <h4>Easy to Use</h4>
+                    <p class="text-muted">Create and manage your blog posts with a simple, intuitive interface.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="feature-icon bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                         style="width: 80px; height: 80px; font-size: 2rem;">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h4>Secure</h4>
+                    <p class="text-muted">Built with ASP.NET Core Identity for robust authentication and authorization.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="feature-icon bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                         style="width: 80px; height: 80px; font-size: 2rem;">
+                        <i class="bi bi-chat-dots"></i>
+                    </div>
+                    <h4>Engage</h4>
+                    <p class="text-muted">Connect with readers through comments and build a community.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
